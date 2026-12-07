@@ -2227,6 +2227,26 @@ export default function App() {
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setAuthMode('register');
+              setShowAuthModal(true);
+            }}
+            className="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-[11px] font-extrabold shadow-xs"
+          >
+            {user && !user.isAnonymous ? 'Conta' : 'Criar Conta'}
+          </button>
+          {user && !user.isAnonymous && (
+            <button
+              type="button"
+              onClick={handleLogout}
+              className={`p-2 rounded-xl ${theme.btnSecondary}`}
+              title="Sair da conta atual"
+            >
+              <LogOut className="w-4 h-4 text-rose-500" />
+            </button>
+          )}
           {isOwnerAdmin && (
             <button
               onClick={() => setActiveTab('accessControl')}
@@ -5430,6 +5450,46 @@ export default function App() {
                 Salvar Perfil
               </button>
             </form>
+
+            <div className="pt-3 border-t border-inherit space-y-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowProfileModal(false);
+                  setAuthMode('login');
+                  setShowAuthModal(true);
+                }}
+                className={`w-full py-2.5 px-4 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 ${theme.btnSecondary}`}
+              >
+                <LogIn className="w-4 h-4 text-indigo-600" />
+                Fazer Login em Conta Existente
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowProfileModal(false);
+                  setAuthMode('register');
+                  setShowAuthModal(true);
+                }}
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm"
+              >
+                <UserPlus className="w-4 h-4" />
+                {user && !user.isAnonymous ? 'Trocar ou Criar Outra Conta' : 'Criar Nova Conta'}
+              </button>
+              {user && !user.isAnonymous && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowProfileModal(false);
+                    handleLogout();
+                  }}
+                  className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 ${theme.btnSecondary}`}
+                >
+                  <LogOut className="w-4 h-4 text-rose-500" />
+                  Sair da Conta Atual
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
